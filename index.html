@@ -512,13 +512,13 @@ footer .logo{color:var(--ink)}
     <div class="card c-tray rv">
       <div class="txt"><div class="k">Cable routes <span class="pill ok">tested</span></div>
         <h3>Generate CWAY and CWBRAN</h3>
-        <p>Routes by zone and discipline, trays on shelves side by side, a cross-section diagram, path points — names grow from the zone.</p></div>
+        <p>Define the zone, discipline, tray tiers and route points. Check the cross-section before generating the commands.</p></div>
       <div class="vis"><img src="assets/knk-close.webp" alt="Close-up of tray tiers in 3D" loading="lazy"></div>
     </div>
     <div class="card c-sort rv d1">
       <div class="k">Model tree</div>
       <h3>Sort elements in the tree</h3>
-      <p>Paste the list, get a REORDER sequence checked on a model of the list first.</p>
+      <p>Paste the element list and review the proposed order before generating the REORDER commands.</p>
       <div class="tree"><span>/PMLC</span><br>├ /PMLC-CWAY-T1<br><span class="mv">├ /PMLC-CWAY-T2 ↑</span><br>└ /PMLC-CWAY-T3</div>
     </div>
     <div class="card c-box rv">
@@ -541,7 +541,7 @@ footer .logo{color:var(--ink)}
     <div class="card c-met rv">
       <div class="txt"><div class="k">Cable routes <span class="pill ok">read-only</span></div>
         <h3>Lengths of every CWBRAN</h3>
-        <p>Segment by segment, point to point — and along the axis with bend radii. Totals per branch, per CWAY, per cross-section and overall; CSV out.</p></div>
+        <p>Measure straight segments and centreline lengths through bends. Export totals by branch, CWAY and cross-section as CSV.</p></div>
       <div class="len mono">
         <div class="h"><span>CWBRAN</span><span>p1–p2</span><span>p2–p3</span><span>p3–p4</span><span>total</span></div>
         <div><span>/PMLC-CWAY-T1/B1</span><span>4 200</span><span>6 850</span><span>3 120</span><b>14 170</b></div>
@@ -647,7 +647,7 @@ footer .logo{color:var(--ink)}
     <div class="qa rv"><span class="n mono">01</span><h3>Is it free?</h3><p>PML Console and the library are free, in the browser. A version set up for your catalogues and rules is available on request.</p></div>
     <div class="qa rv d1"><span class="n mono">02</span><h3>Will it change my model?</h3><p>PML Console generates code for you to review. The model changes when you run code that writes to it in E3D. Check the code and use a test model first.</p></div>
     <div class="qa rv"><span class="n mono">03</span><h3>Does my data leave my computer?</h3><p>PML Console reads and processes the files you load in your browser.</p></div>
-    <div class="qa rv d1"><span class="n mono">04</span><h3>Which E3D version?</h3><p>The current platform is AVEVA E3D 3.1.12. The existing test records are from E3D 2.1. Check the version on each result before using it.</p></div>
+    <div class="qa rv d1"><span class="n mono">04</span><h3>Which E3D version?</h3><p>The current platform is AVEVA E3D 3.1.12. Command register tests were run in E3D 2.1. The administration guides specify the versions used for each walkthrough.</p></div>
     <div class="qa rv"><span class="n mono">05</span><h3>Admin rights, plug-ins?</h3><p>None. A browser and the Commands window.</p></div>
     <div class="qa rv d1"><span class="n mono">06</span><h3>Is this an AVEVA product?</h3><p>No, an independent project; AVEVA and E3D are trademarks of their owners.</p></div>
   </div>
