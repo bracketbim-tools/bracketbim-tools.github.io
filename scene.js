@@ -156,17 +156,45 @@ const home = (() => {
   const paint = img => {
     g.fillStyle = '#0b0c0f'; g.fillRect(0, 0, 1440, 900);
     g.fillStyle = '#e8e6e1'; g.font = '600 26px Helvetica, Arial'; g.fillText('bracket', 64, 58); g.fillStyle = '#f5b83d'; g.fillText('BIM', 64 + g.measureText('bracket').width, 58);
-    g.fillStyle = '#9a978f'; g.font = '20px Helvetica, Arial'; ['Cable supports', 'How it works', 'Tools', 'Guide', 'Tested'].forEach((n, i) => g.fillText(n, 520 + i * 150, 56));
-    g.strokeStyle = '#f5b83d'; g.lineWidth = 2; g.strokeRect(1270, 32, 110, 38); g.fillStyle = '#f5b83d'; g.fillText('Follow', 1294, 58);
-    g.fillStyle = '#1a1c21'; g.fillRect(64, 130, 470, 38); g.fillStyle = '#f5b83d'; g.font = '600 16px Helvetica, Arial'; g.fillText('NEW', 80, 155); g.fillStyle = '#c9c6bf'; g.font = '17px Helvetica, Arial'; g.fillText('Cable supports along tray routes — automatically', 130, 155);
-    g.fillStyle = '#f2f0eb'; g.font = '600 68px Helvetica, Arial'; g.fillText('AVEVA E3D automation,', 64, 260); g.fillStyle = '#f5b83d'; g.fillText('tested, not guessed.', 64, 340);
-    g.fillStyle = '#9a978f'; g.font = '22px Helvetica, Arial'; g.fillText('PML Console turns an export of your cable trays into cable supports,', 64, 400); g.fillText('checks and ready PML — in under a second.', 64, 432);
-    g.fillStyle = '#f5b83d'; g.fillRect(64, 470, 230, 52); g.fillStyle = '#0b0c0f'; g.font = '600 19px Helvetica, Arial'; g.fillText('Follow on Telegram', 84, 503);
-    g.strokeStyle = '#3a3d44'; g.strokeRect(312, 470, 210, 52); g.fillStyle = '#e8e6e1'; g.fillText('See how it works', 334, 503);
-    if (img) { const w = 1312, h = w * img.height / img.width; g.save(); g.beginPath(); g.rect(64, 570, w, 330); g.clip(); g.drawImage(img, 64, 570, w, h); g.restore(); g.strokeStyle = '#2a2d33'; g.strokeRect(64, 570, w, h); }
+    const hero = document.querySelector('#hero');
+    const headline = [...hero.querySelectorAll('h1 .line')].map(line => line.textContent.trim());
+    const actions = [...hero.querySelectorAll('.cta-row a')].slice(0, 3).map(link => link.textContent.trim());
+    const badge = hero.querySelector('.badge');
+    const version = badge.firstElementChild.textContent.trim();
+    const category = badge.textContent.trim().replace(version, version + ' · ');
+    const paragraph = hero.querySelector('.sub').textContent.trim();
+    g.fillStyle = '#d1cfc8'; g.font = '22px Helvetica, Arial';
+    ['Masts', 'Cable supports', 'PML Console', 'bracketPML'].forEach((label, i) => g.fillText(label, 520 + i * 195, 58));
+    g.fillStyle = '#f5b83d'; g.font = '600 23px Helvetica, Arial'; g.fillText(category, 64, 151);
+    g.font = '600 70px Helvetica, Arial';
+    headline.forEach((line, i) => { g.fillStyle = i ? '#f5b83d' : '#f2f0eb'; g.fillText(line, 64, 250 + i * 82); });
+    g.fillStyle = '#c9c6bf'; g.font = '25px Helvetica, Arial';
+    let line = '', y = 395;
+    for (const word of paragraph.split(/\s+/)) {
+      const next = line ? line + ' ' + word : word;
+      if (g.measureText(next).width > 1240) {
+        g.fillText(line, 64, y);
+        y += 36;
+        line = word;
+      } else {
+        line = next;
+      }
+    }
+    g.fillText(line, 64, y);
+    let x = 64;
+    g.font = '600 21px Helvetica, Arial';
+    actions.forEach((action, i) => {
+      const width = g.measureText(action).width + 44;
+      g.fillStyle = i ? '#1a1c21' : '#f5b83d';
+      g.fillRect(x, 515, width, 54);
+      g.fillStyle = i ? '#f2f0eb' : '#0b0c0f';
+      g.fillText(action, x + 22, 549);
+      x += width + 14;
+    });
+    if (img) { const w = 1312, h = w * img.height / img.width; g.save(); g.beginPath(); g.rect(64, 620, w, 280); g.clip(); g.drawImage(img, 64, 620, w, h); g.restore(); }
     t.needsUpdate = true;
   };
-  paint(); const im = new Image(); im.onload = () => { paint(im); draw(); }; im.src = 'assets/app-knk-full.webp';
+  paint(); const im = new Image(); im.onload = () => { paint(im); draw(); }; im.src = 'assets/mast-console.webp';
   return t;
 })();
 const LT = new THREE.Group(); LT.position.set(.74, TOP, .02); LT.rotation.y = -.42; S.add(LT);

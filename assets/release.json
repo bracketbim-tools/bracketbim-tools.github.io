@@ -1,0 +1,11 @@
+{
+  "console_source": "7bc0465a9b82121661347571aa52ade6c89b88cb",
+  "console_build": "2026.12.05-71449d",
+  "administration_articles": [
+    "create-plant-project",
+    "plant-copy-model",
+    "plant-verify-model",
+    "project-setup",
+    "sample-projects"
+  ]
+}

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- PML Console — генератор команд AVEVA E3D.
+<!-- PML Console — генератор команд AVEVA E3D 2.1.
      © 2026 Iurii Shchegolev, BIM engineer. Все права защищены.
      Копирование, изменение и передача третьим лицам — только с письменного разрешения автора. -->
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Iurii Shchegolev">
@@ -14,13 +14,13 @@
      внутри файла (unsafe-inline), картинки — только data: и blob:. Проверка — test_browser.py. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>PML Console — AVEVA E3D automation in your browser</title>
-<script src="theme.js?v=2026.11.21-6080bf"></script>
-<link rel="stylesheet" href="app.css?v=2026.11.21-6080bf">
-<meta name="description" content="Browser-based PML generation for AVEVA E3D 3.1.12: cable support routes, cableways, tagging, CWBRAN lengths, sorting in the tree, junction boxes and cabinets in 3D. Nothing to install, your data stays on your PC.">
+<script src="theme.js?v=2026.12.05-71449d"></script>
+<link rel="stylesheet" href="app.css?v=2026.12.05-71449d">
+<meta name="description" content="Generate PML for AVEVA E3D 3.1.12 in your browser. Model masts, lighting poles, junction boxes, cabinets, cable routes and supports. Preview geometry before copying commands to E3D.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bracketBIM">
 <meta property="og:title" content="PML Console — AVEVA E3D automation in your browser">
-<meta property="og:description" content="Browser-based PML generation for AVEVA E3D 3.1.12: cable support routes, cableways, tagging, CWBRAN lengths, sorting in the tree, junction boxes and cabinets in 3D. Nothing to install, your data stays on your PC.">
+<meta property="og:description" content="Generate PML for AVEVA E3D 3.1.12 in your browser. Model masts, lighting poles, junction boxes, cabinets, cable routes and supports. Preview geometry before copying commands to E3D.">
 <meta property="og:url" content="https://bracketbim.com/app/">
 <meta property="og:image" content="https://bracketbim.com/app/demo-og.jpg">
 <meta property="og:image:width" content="1280">
@@ -39,16 +39,10 @@
   <div class="brand">
     <!-- версия — под названием (07.10): её сверяют с присланной, а не читают каждый раз -->
     <div class="brand-t">
-      <!-- знак [b] и метка издания у названия (24.10, пользователь: «добавь в основную консоль лого и плашку, как в демо»;
-           «давай PRO»); демо (63-demo.js) пишет в метку demo -->
-      <h1><svg class="brand-sign" viewBox="0 0 292 220" aria-hidden="true"><g fill="#f5b83d"><g transform="scale(1.1)"><path d="M50 0H0V200H50V180H22V20H50Z"/><rect x="38" y="20" width="12" height="22"/><rect x="38" y="158" width="12" height="22"/></g><g transform="translate(237 0) scale(1.1)"><g transform="translate(50 0) scale(-1 1)"><path d="M50 0H0V200H50V180H22V20H50Z"/><rect x="38" y="20" width="12" height="22"/><rect x="38" y="158" width="12" height="22"/></g></g></g><text x="146" y="172" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-weight="700" font-size="210" fill="currentColor">b</text></svg><span class="ed-name">PML Console<span class="ed-tag" id="edTag" hidden>pro</span></span></h1>
-      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.11.21-6080bf</span>
+      <h1><span class="ed-name">PML Console<span class="ed-tag" id="edTag" hidden>pro</span></span></h1>
+      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.05-71449d</span>
     </div>
-    <!-- авторство — под описанием, одним блоком (14.11, пользователь: в узкой шапке надпись съезжала на отдельную строку) -->
-    <div class="brand-s">
-      <div class="sub" data-i18n>Генератор команд для AVEVA E3D 3.1.12 — без установки, без сети</div>
-      <div class="copy" title="Все права защищены. Копирование, изменение и передача третьим лицам — только с письменного разрешения автора.">© 2026 Iurii Shchegolev · BIM engineer</div>
-    </div>
+    <div class="sub" data-i18n>Генератор команд для AVEVA E3D 2.1 — без установки, без сети</div>
   </div>
   <!-- приложение (24.10, 62-pwa.js): «Установить» и «Обновить» — только веб-версия и только когда есть что делать;
        «Что нового» — всегда, точка горит, пока новое не открыто -->
@@ -167,7 +161,7 @@
               До сохранения есть и вторая страховка — выход через <code>QUIT</code> отменяет всё.
               <br><br>
               <span class="faint" id="undoProof">Подтверждено проверками в E3D 2.1. Команды <code>UNDO</code> в E3D нет.
-              Первое применение нового инструмента — на тестовом проекте.</span>
+              Первый тест нового инструмента — на тестовом проекте.</span>
             </div>
           </details>
           <!-- свернуть код (09.10, пользователь: «чтобы не листать сотни строк до низа страницы») -->
@@ -187,7 +181,7 @@
       <div id="outbar" class="outbar" hidden></div>
       <pre id="code">—</pre>
       <div id="audit"></div>
-      <div class="meta">
+      <div class="meta" id="code-insert-help">
         Вставьте в окно Commands и нажмите Enter. Если в коде есть <code>if</code>,
         <code>do</code> или <code>handle</code> — вставляйте через
         <b>правый клик → Paste as Macro</b>: обычная вставка выполняет каждую
@@ -230,7 +224,7 @@
 </div>
 </div>
 
-<script type="module" src="app.js?v=2026.11.21-6080bf"></script>
+<script type="module" src="app.js?v=2026.12.05-71449d"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0851624f4785441285ecee52cb3d31ef"}'></script>
 </body>
 </html>
