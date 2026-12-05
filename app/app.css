@@ -1713,6 +1713,13 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 .guide-prog i{display:block;height:100%;width:0;background:var(--accent)}
 @media (prefers-reduced-motion:reduce){.guide-hl,.guide-tip{transition:none}}
 
+/* Подписи полей и подсказки рядом с ними. Ошибки ввода остаются у поля. */
+.f.has-field-help{position:relative}
+.f.has-field-help > label{padding-inline-end:21px;height:auto;min-height:16px}
+.f.has-field-help > .field-help{position:absolute;inset-block-start:0;inset-inline-end:0}
+.bgrid .f:not(.bad) > label > .ru:empty{display:none}
+.code-notes{color:var(--warn);margin:8px 0;padding-inline-start:24px}
+
 /* ===== css/ref.css ===== */
 /* Точки маршрута внутри карточки ветки. */
 .cpts{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
