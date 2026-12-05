@@ -1384,12 +1384,12 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
 .mast-presets .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .mast-presets .mast-preset-custom[aria-pressed="true"]{background:var(--bad-ink);border-color:var(--bad-ink);
   color:var(--surface);font-weight:600}
-:is(.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated){display:grid;grid-template-columns:minmax(0,max-content) minmax(16px,1fr);
+:is(.f.has-field-help,.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated){display:grid;grid-template-columns:minmax(0,max-content) minmax(16px,1fr);
   align-items:center;gap:4px 5px}
-:is(.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated) label{grid-area:1/1;height:auto;margin:0}
+:is(.f.has-field-help,.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated) > label{grid-area:1/1;height:auto;margin:0}
 :is(.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated) label .ru{display:none}
-:is(.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated) label + *{grid-area:2/1/3/-1;min-width:0}
-:is(.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated) .field-help{grid-area:1/2;justify-self:start}
+:is(.f.has-field-help,.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated) > :not(label,.field-help){grid-column:1/-1;min-width:0}
+:is(.f.has-field-help,.mast-start .bgrid .f,.bgrid .f.mast-field-illustrated) > .field-help{grid-area:1/2;justify-self:start}
 .mast-num-field{position:relative}
 .mast-num-field input[aria-invalid="true"]{border-color:var(--warn);background:var(--warn-soft)}
 .mast-num-suggestion{display:none;position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);z-index:5;
@@ -1714,9 +1714,6 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 @media (prefers-reduced-motion:reduce){.guide-hl,.guide-tip{transition:none}}
 
 /* Подписи полей и подсказки рядом с ними. Ошибки ввода остаются у поля. */
-.f.has-field-help{position:relative}
-.f.has-field-help > label{padding-inline-end:21px;height:auto;min-height:16px}
-.f.has-field-help > .field-help{position:absolute;inset-block-start:0;inset-inline-end:0}
 .bgrid .f:not(.bad) > label > .ru:empty{display:none}
 .code-notes{color:var(--warn);margin:8px 0;padding-inline-start:24px}
 
