@@ -14,8 +14,8 @@
      внутри файла (unsafe-inline), картинки — только data: и blob:. Проверка — test_browser.py. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>PML Console — AVEVA E3D automation in your browser</title>
-<script src="theme.js?v=2026.12.06-12cf01"></script>
-<link rel="stylesheet" href="app.css?v=2026.12.06-12cf01">
+<script src="theme.js?v=2026.12.06-f76b73"></script>
+<link rel="stylesheet" href="app.css?v=2026.12.06-f76b73">
 <meta name="description" content="Generate PML for AVEVA E3D 3.1.12 in your browser. Model masts, lighting poles, junction boxes, cabinets, cable routes and supports. Preview geometry before copying commands to E3D.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bracketBIM">
@@ -40,7 +40,7 @@
     <!-- версия — под названием (07.10): её сверяют с присланной, а не читают каждый раз -->
     <div class="brand-t">
       <h1><span class="ed-name">PML Console<span class="ed-tag" id="edTag" hidden>pro</span></span></h1>
-      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.06-12cf01</span>
+      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.06-f76b73</span>
     </div>
     <div class="sub" data-i18n>Генератор команд для AVEVA E3D 2.1 — без установки, без сети</div>
   </div>
@@ -134,60 +134,62 @@
       <details class="basis" id="basis" hidden></details>
     </div>
 
-    <div class="out" id="codewrap">
-      <div class="out-head">
-        <span class="out-title">Готовый код <span id="lines"></span></span>
-        <div class="bar">
-          <!-- Страховка откатом. Стоит у самих кнопок копирования: решение
-               «со страховкой или без» принимают в момент, когда забирают
-               код, а не когда заполняют форму. -->
-          <label class="guard" id="guardwrap" title="Добавляет MARKDB перед командами, которые изменяют модель">
-            <input type="checkbox" id="guard" checked>
-            <span>Страховка откатом</span>
-          </label>
-          <!-- Что такое страховка (07.10: плашка «Откат» в шапке была непонятна —
-               объяснение стоит там, где решают, ставить ли метку). -->
-          <details class="notice" id="notice">
-            <summary title="Что такое страховка откатом" aria-label="Что такое страховка откатом">?</summary>
-            <div class="notice-body">
-              <b>Страховка откатом — возможность отменить всю вставку в E3D одной командой.</b>
-              Первой строкой кода встаёт метка <code>MARKDB |…|</code>. Если после вставки
-              что-то не так — введите в Command Line <code>UNDODB</code>: E3D вернёт модель к
-              метке, отменятся и новые элементы, и правки атрибутов, и переименования.
-              <code>UNDODB 2</code> — на две метки назад.
-              <br><br>
-              <b>Работает только до <code>SAVEWORK</code></b> — после сохранения метки нет
-              (<code>No mark to UNDO to</code>). Порядок: вставить, проверить, потом сохранить.
-              До сохранения есть и вторая страховка — выход через <code>QUIT</code> отменяет всё.
-              <br><br>
-              <span class="faint" id="undoProof">Подтверждено проверками в E3D 2.1. Команды <code>UNDO</code> в E3D нет.
-              Первый тест нового инструмента — на тестовом проекте.</span>
-            </div>
-          </details>
-          <!-- свернуть код (09.10, пользователь: «чтобы не листать сотни строк до низа страницы») -->
-          <button class="btn ghost" id="cfold" aria-expanded="true" aria-controls="code">Свернуть код</button>
-          <button class="btn" id="copy">
-            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
-            Скопировать
-          </button>
-          <button class="btn ghost" id="dl">
-            <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
-            Сохранить .pmlmac
-          </button>
-          <span class="said" id="said"></span>
+    <div id="code-home">
+      <div class="out" id="codewrap" tabindex="-1">
+        <div class="out-head">
+          <span class="out-title">Готовый код <span id="lines"></span></span>
+          <div class="bar">
+            <!-- Страховка откатом. Стоит у самих кнопок копирования: решение
+                 «со страховкой или без» принимают в момент, когда забирают
+                 код, а не когда заполняют форму. -->
+            <label class="guard" id="guardwrap" title="Добавляет MARKDB перед командами, которые изменяют модель">
+              <input type="checkbox" id="guard" checked>
+              <span>Страховка откатом</span>
+            </label>
+            <!-- Что такое страховка (07.10: плашка «Откат» в шапке была непонятна —
+                 объяснение стоит там, где решают, ставить ли метку). -->
+            <details class="notice" id="notice">
+              <summary title="Что такое страховка откатом" aria-label="Что такое страховка откатом">?</summary>
+              <div class="notice-body">
+                <b>Страховка откатом — возможность отменить всю вставку в E3D одной командой.</b>
+                Первой строкой кода встаёт метка <code>MARKDB |…|</code>. Если после вставки
+                что-то не так — введите в Command Line <code>UNDODB</code>: E3D вернёт модель к
+                метке, отменятся и новые элементы, и правки атрибутов, и переименования.
+                <code>UNDODB 2</code> — на две метки назад.
+                <br><br>
+                <b>Работает только до <code>SAVEWORK</code></b> — после сохранения метки нет
+                (<code>No mark to UNDO to</code>). Порядок: вставить, проверить, потом сохранить.
+                До сохранения есть и вторая страховка — выход через <code>QUIT</code> отменяет всё.
+                <br><br>
+                <span class="faint" id="undoProof">Подтверждено проверками в E3D 2.1. Команды <code>UNDO</code> в E3D нет.
+                Первый тест нового инструмента — на тестовом проекте.</span>
+              </div>
+            </details>
+            <!-- свернуть код (09.10, пользователь: «чтобы не листать сотни строк до низа страницы») -->
+            <button class="btn ghost" id="cfold" aria-expanded="true" aria-controls="code">Свернуть код</button>
+            <button class="btn" id="copy">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+              Скопировать
+            </button>
+            <button class="btn ghost" id="dl">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
+              Сохранить .pmlmac
+            </button>
+            <span class="said" id="said"></span>
+          </div>
         </div>
-      </div>
-      <!-- Выбор, ЧТО выдать, у самого кода (рецепт: outBar, drawOutBar в 60-ui) -->
-      <div id="outbar" class="outbar" hidden></div>
-      <ul class="code-notes" id="code-notes" role="status" hidden></ul>
-      <pre id="code">—</pre>
-      <div id="audit"></div>
-      <div class="meta" id="code-insert-help">
-        Вставьте в окно Commands и нажмите Enter. Если в коде есть <code>if</code>,
-        <code>do</code> или <code>handle</code> — вставляйте через
-        <b>правый клик → Paste as Macro</b>: обычная вставка выполняет каждую
-        строку отдельной командой, и блок рассыпается. Либо сохраните файл
-        и выполните <code>$M C:\Temp\file.pmlmac</code>
+        <!-- Выбор, ЧТО выдать, у самого кода (рецепт: outBar, drawOutBar в 60-ui) -->
+        <div id="outbar" class="outbar" hidden></div>
+        <ul class="code-notes" id="code-notes" role="status" hidden></ul>
+        <pre id="code">—</pre>
+        <div id="audit"></div>
+        <div class="meta" id="code-insert-help">
+          Вставьте в окно Commands и нажмите Enter. Если в коде есть <code>if</code>,
+          <code>do</code> или <code>handle</code> — вставляйте через
+          <b>правый клик → Paste as Macro</b>: обычная вставка выполняет каждую
+          строку отдельной командой, и блок рассыпается. Либо сохраните файл
+          и выполните <code>$M C:\Temp\file.pmlmac</code>
+        </div>
       </div>
     </div>
 
@@ -200,6 +202,7 @@
   <button type="button" class="guide-fab" id="guidebtn" hidden title="Показ на этой странице: что заполнить и что получится (Esc — закрыть)">
     <span class="guide-fab-i">?</span><span class="guide-fab-t">Как это работает</span></button>
   <aside class="rail" id="rail" hidden>
+    <div id="code-rail"></div>
     <!-- справочник: поиск, пресеты и фильтры — отдельной карточкой, не внутри окна команд (08.10) -->
     <div class="card" id="refbox" hidden>
       <h2 id="refboxt">Поиск и фильтры</h2>
@@ -225,7 +228,7 @@
 </div>
 </div>
 
-<script type="module" src="app.js?v=2026.12.06-12cf01"></script>
+<script type="module" src="app.js?v=2026.12.06-f76b73"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0851624f4785441285ecee52cb3d31ef"}'></script>
 </body>
 </html>
