@@ -798,10 +798,12 @@ nav button.nav-item.nav-locked:hover{background:none}
 .theme[hidden]{display:none}
 /* демо: YouTube (Watch) и Telegram (Follow) в строку в правом нижнем углу (24.10, пользователь: «меньше, ниже, в строчку,
    при наведении обводка оранжевым, как в коробке» — #f0892a, .bnode.boxrow:hover); дискеты КНК в демо нет */
-.demo-community{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 16px;font-size:12px}
-.demo-community a,.demo-community button{color:var(--text-2);text-decoration:none;padding:4px 0}
-.demo-community button{font:inherit;background:none;border:0;cursor:pointer}
-.demo-community a:hover,.demo-community button:hover{text-decoration:underline;color:var(--accent)}
+.demo-community{display:flex;flex:none;align-items:center;justify-content:flex-end;flex-wrap:wrap;
+  gap:4px 16px;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+.demo-community #guidebtn{position:static;z-index:auto;margin-right:auto}
+.demo-community a,.demo-community #demo-diagnostic{color:var(--text-2);text-decoration:none;padding:4px 0}
+.demo-community #demo-diagnostic{font:inherit;background:none;border:0;cursor:pointer}
+.demo-community a:hover,.demo-community #demo-diagnostic:hover{text-decoration:underline;color:var(--accent)}
 @media print{.demo-community{display:none}}
 #top .tag-build[hidden], #top .tags[hidden]{display:none}
 .demo-card .demo-legal{font-size:11.5px;color:var(--text-3)}
