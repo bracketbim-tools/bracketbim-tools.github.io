@@ -805,7 +805,6 @@ nav button.nav-item.nav-locked:hover{background:none}
 .demo-fab-b:hover{border-color:#f0892a;box-shadow:0 0 0 1px #f0892a,0 3px 10px rgba(0,0,0,.22)}
 .demo-fab-b:focus-visible{outline:2px solid #f0892a;outline-offset:2px}
 .demo-fab-b svg{height:16px;width:auto;display:block}
-.demo-fab-b:is(button){cursor:pointer}
 @media (max-width:520px){.demo-fab{max-width:calc(100% - 36px);flex-wrap:wrap;justify-content:flex-end}}
 @media print{.demo-fab{display:none}}
 #top .tag-build[hidden], #top .tags[hidden]{display:none}
