@@ -14,8 +14,8 @@
      внутри файла (unsafe-inline), картинки — только data: и blob:. Проверка — test_browser.py. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>PML Console — AVEVA E3D automation in your browser</title>
-<script src="theme.js?v=2026.12.07-f78020"></script>
-<link rel="stylesheet" href="app.css?v=2026.12.07-f78020">
+<script src="theme.js?v=2026.12.12-f62b1e"></script>
+<link rel="stylesheet" href="app.css?v=2026.12.12-f62b1e">
 <meta name="description" content="Generate PML for AVEVA E3D 3.1.12 in your browser. Model masts, lighting poles, junction boxes, cabinets, cable routes and supports. Preview geometry before copying commands to E3D.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bracketBIM">
@@ -40,12 +40,16 @@
     <!-- версия — под названием (07.10): её сверяют с присланной, а не читают каждый раз -->
     <div class="brand-t">
       <h1><span class="ed-name">PML Console<span class="ed-tag" id="edTag" hidden>pro</span></span></h1>
-      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.07-f78020</span>
+      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.12-f62b1e</span>
     </div>
     <div>
       <div class="sub" data-i18n>Генератор команд для AVEVA E3D 2.1 — без установки, без сети</div>
       <div class="brand-credit">© 2026 bracketBIM · Iurii Shchegolev, BIM engineer</div>
     </div>
+  </div>
+  <div class="console-nav-controls">
+    <button id="tools-trigger" type="button" aria-expanded="false" aria-controls="tools-menu"><span>Инструменты</span><i aria-hidden="true"></i></button>
+    <button id="help-trigger" type="button" aria-expanded="false" aria-controls="help-menu"><span>Справка</span><i aria-hidden="true"></i></button>
   </div>
   <!-- приложение (24.10, 62-pwa.js): «Установить» и «Обновить» — только веб-версия и только когда есть что делать;
        «Что нового» — всегда, точка горит, пока новое не открыто -->
@@ -72,38 +76,31 @@
     </button>
     <button id="th-auto" aria-pressed="false" data-i18n>Авто</button>
   </div>
+  <section class="console-menu" id="tools-menu" aria-labelledby="tools-trigger" hidden>
+    <div class="navq">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="navq" type="search" placeholder="Поиск инструмента…" aria-label="Поиск инструмента…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">Esc</kbd>
+      <span id="navcount" hidden></span>
+    </div>
+    <div class="console-menu-body">
+      <nav id="nav" aria-label="Инструменты"></nav>
+      <aside class="console-tool-detail" id="tool-detail" aria-labelledby="tool-title" hidden>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="tool-title"></h2>
+          <p id="tool-description"></p>
+          <dl id="tool-spec"><div><dt>Данные</dt><dd id="tool-input"></dd></div><div><dt>Результат</dt><dd id="tool-output"></dd></div></dl>
+        </div>
+        <button id="tool-open" type="button"><span>Открыть инструмент</span><i aria-hidden="true">→</i></button>
+        <div id="tool-figure" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </section>
+  <section class="console-menu console-help" id="help-menu" aria-labelledby="help-trigger" hidden>
+    <nav id="nav2" aria-label="Справочные страницы"></nav>
+  </section>
 </header>
 <div class="cols">
-  <div class="side">
-    <div class="card">
-      <!-- Заголовок и фильтр — ОДИН липкий блок. Порознь их закрепить
-           нельзя: у второго пришлось бы знать высоту первого числом,
-           а она зависит от шрифта. Липнет блок, а не его части. -->
-      <div class="navhead">
-        <h2>Действие <span class="cnt" id="navcount"></span></h2>
-        <!-- Поле фильтра стоит В РАЗМЕТКЕ, а не создаётся в drawNav.
-             drawNav перерисовывает список при каждом выборе шаблона, и
-             пересозданное поле теряло бы фокус на первой же букве — ровно
-             та грабля, что уже была с полями конструктора (CLAUDE.md, 27.08). -->
-        <div class="navq">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="navq" type="search" placeholder="Фильтр" aria-label="Фильтр действий"
-                 autocomplete="off" spellcheck="false">
-        </div>
-      </div>
-      <nav id="nav" aria-label="Действия"></nav>
-    </div>
-    <div class="card">
-      <div class="navhead">
-        <h2>Справочник</h2>
-      </div>
-      <nav id="nav2" aria-label="Справочные страницы"></nav>
-    </div>
-  </div>
-
-  <!-- Класс, а не «второй ребёнок»: позиционный селектор
-       .cols > div:nth-child(2) ломался бы от любой перестановки колонок,
-       и молча — прокрутка просто перестала бы работать. -->
   <div class="main-col">
     <div class="card">
       <h2 id="rtitle">—</h2>
@@ -231,7 +228,7 @@
 </div>
 </div>
 
-<script type="module" src="app.js?v=2026.12.07-f78020"></script>
+<script type="module" src="app.js?v=2026.12.12-f62b1e"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0851624f4785441285ecee52cb3d31ef"}'></script>
 </body>
 </html>

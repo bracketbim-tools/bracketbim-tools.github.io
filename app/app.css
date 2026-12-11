@@ -218,7 +218,7 @@ details.notice{position:relative;overflow:visible;margin:0;border:0;background:n
 .notice .faint{color:var(--text-3)}
 
 /* ---------- сетка ---------- */
-.cols{display:grid;grid-template-columns:252px minmax(0,1fr);gap:22px;align-items:start}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
 /* Третья колонка появляется только у конструкторов: тело получает класс
    has-rail. Иначе пустая колонка отнимала бы ширину у формы. */
 /* КОНСТРУКТОР ЗАНИМАЕТ ВЕСЬ ЭКРАН.
@@ -236,7 +236,7 @@ details.notice{position:relative;overflow:visible;margin:0;border:0;background:n
    строка читается хуже короткой, там 1260 остаётся. */
 body.has-rail .wrap{max-width:none}
 body.wide .wrap{max-width:none}
-body.has-rail .cols{grid-template-columns:252px minmax(520px,960px) minmax(300px,1fr)}
+body.has-rail .cols{grid-template-columns:minmax(0,1fr) minmax(320px, .75fr)}
 
 /* ============================================================
    КОНСТРУКТОР КОЛОНОК — «картотека → таблица»
@@ -476,8 +476,6 @@ body.has-rail .cols{grid-template-columns:252px minmax(520px,960px) minmax(300px
 .knk-list .knk-row.on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 .knk-n{font-family:var(--mono);font-size:12px;color:var(--text);flex:1 1 auto;min-width:0;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.side{display:flex;flex-direction:column;gap:14px}
-.side .card{margin:0}
 
 /* ПРАВАЯ КОЛОННА — набор полей и дерево.
    Липкая: при длинной форме конструктора дерево должно оставаться перед
@@ -601,26 +599,6 @@ input.bnum-drag:focus{cursor:text}
     scrollbar-width:thin;padding-bottom:18px;
   }
 
-  /* ЛЕВАЯ КОЛОНКА УСТРОЕНА ИНАЧЕ, И В ЭТОМ ВСЁ ДЕЛО.
-
-     Она не прокручивается целиком — прокручивается только СПИСОК внутри
-     карточки «Действие». Шапка с фильтром лежит выше области прокрутки
-     и физически не может сдвинуться: ни микрохода перед залипанием, ни
-     уезжающей границы карточки. Липкость для этого не нужна вовсе.
-
-     Карточка справочника занимает столько, сколько ей надо, а карточка
-     действий забирает остаток высоты — потому что список длиннее и
-     прокручивать разумно его. */
-  body.win .side{height:100%;min-height:0;overflow:hidden;padding-bottom:0}
-  body.win .side > .card:first-child{
-    flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;
-  }
-  body.win .side > .card:first-child > nav{
-    flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
-  }
-  body.win .side > .card:last-child{flex:0 0 auto;max-height:40%;display:flex;
-    flex-direction:column;overflow:hidden}
-  body.win .side > .card:last-child > nav{overflow-y:auto;min-height:0}
   /* шапку закреплять больше не нужно: страница под ней не едет.
      relative, а не static: справка «Откат» раскрывается из шапки поверх
      рабочего места КНК, а у него свой контекст наложения (07.10). */
@@ -631,7 +609,7 @@ input.bnum-drag:focus{cursor:text}
    что у широкого. Два порога (max 1400 / min 1401) оставляли щель при
    дробной ширине от зума. Правишь порог — правь оба места. */
 @media not all and (min-width:1400.02px){
-  body.has-rail .cols{grid-template-columns:252px minmax(0,1fr)}
+  body.has-rail .cols{grid-template-columns:minmax(0,1fr)}
   body.has-rail .rail{grid-column:1 / -1;position:static;max-height:none;
     flex-direction:row;flex-wrap:wrap}
   body.has-rail .rail .card{flex:1 1 320px}
@@ -640,9 +618,8 @@ input.bnum-drag:focus{cursor:text}
 }
 @media(max-width:900px){
   .cols,body.has-rail .cols{grid-template-columns:minmax(0,1fr)}   /* 0 — иначе длинные строки кода распирают колонку (375px: +314px прокрутки, 01.11) */
-  body.has-rail .rail{flex-direction:column}
-  .side #nav{max-height:min(42vh,340px);overflow:auto}
-  .side #nav2{max-height:24vh;overflow:auto}
+  body.has-rail .rail{flex-flow:column nowrap}
+  body.has-rail .rail .card{min-width:0;max-width:100%;flex:0 1 auto}
   .main-col,#codewrap,.code-notes{min-width:0}
   .code-notes{overflow-wrap:anywhere}
 }
@@ -1734,6 +1711,65 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 #code.code-empty{color:var(--text-3);white-space:normal}
 .code-notes{color:var(--warn);margin:8px 0;padding-inline-start:24px}
 
+/* Меню верхней панели. Описания читаются отдельно от списка инструментов. */
+.console-nav-controls{display:flex;gap:4px;align-items:center}
+.console-nav-controls button{display:flex;gap:9px;align-items:center;font:inherit;font-weight:650;
+  color:var(--text);background:transparent;border:0;border-radius:var(--radius-sm);padding:7px 10px;cursor:pointer}
+.console-nav-controls button:hover{background:var(--surface-2)}
+.console-nav-controls button[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+.console-nav-controls i{width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;
+  transform:rotate(45deg);margin:0 1px 3px}
+.console-nav-controls [aria-expanded=true] i{transform:rotate(225deg);margin:3px 1px 0}
+.console-menu{--menu-height:65dvh;position:absolute;inset:calc(100% + 6px) 0 auto;z-index:5;overflow:clip;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 14px 40px rgba(0,0,0,.24)}
+.console-menu[hidden],.console-tool-detail[hidden]{display:none}
+#tools-menu{display:flex;flex-direction:column;max-height:var(--menu-height,65dvh)}
+#tools-menu[hidden]{display:none}
+#tools-menu .navq{flex:none}
+.console-menu .navq{border-bottom:1px solid var(--line)}
+.console-menu .navq input{padding-right:44px;background:transparent}
+.console-menu kbd{position:absolute;right:24px;top:17px;font-size:10px;color:var(--text-2);pointer-events:none}
+.console-menu-body{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(270px,1fr);
+  overflow-y:auto;overscroll-behavior:contain;min-height:0}
+#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:8px;padding:12px}
+#nav .grp{padding:4px 8px 8px;text-transform:none;font-size:12px;color:var(--text-2)}
+#nav .nav-empty{grid-column:1/-1}
+#nav .nav-item{display:grid;grid-template-columns:18px minmax(0,1fr);align-content:start;gap:3px 9px;
+  padding:9px 8px;text-align:left;background:transparent;font-size:13px;font-weight:650}
+#nav .nav-item::before{display:none}
+#nav .nav-item:hover,#nav .nav-item[data-preview]{background:var(--surface-2)}
+#nav .nav-item[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.nav-icon{grid-column:1;grid-row:1;color:var(--accent);line-height:0}
+.nav-glyph,.nav-sketch{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.nav-glyph{width:18px;height:18px}
+#nav :is(.nav-title,.nav-caption,.nav-badge){grid-column:2}
+#nav .nav-badge{justify-self:start}
+.nav-caption{font-size:11.5px;font-weight:400;color:var(--text-2)}
+.console-tool-detail{padding:18px 20px 10px;background:var(--surface-2);min-width:0}
+.console-tool-detail h2{margin:0;font-size:16px;line-height:1.3}
+.console-tool-detail p{margin:6px 0 10px;color:var(--text-2);font-size:12px;line-height:1.45}
+.console-tool-detail dl{margin:0 0 10px;font-size:11.5px}
+.console-tool-detail dl div{display:grid;grid-template-columns:65px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:4px 0}
+.console-tool-detail dt{color:var(--text-2)}
+.console-tool-detail dd{margin:0}
+#tool-open{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;font-weight:650;padding:4px 0;cursor:pointer}
+#tool-open:hover{text-decoration:underline}
+#tool-open i{font-style:normal;margin-left:8px}
+.nav-sketch{width:100%;height:90px;color:var(--accent);opacity:.78;stroke-width:1.5}
+.console-help{inset-inline-start:auto;width:min(310px,100%);max-height:var(--menu-height,65dvh);overflow-y:auto}
+.console-nav-controls button:focus-visible,#tool-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:980px){
+  .console-menu-body{grid-template-columns:minmax(0,1fr)}
+  .console-tool-detail{border-top:1px solid var(--line)}
+}
+@media(max-width:620px){
+  .cbrief{flex-wrap:wrap}
+  #nav{grid-template-columns:minmax(0,1fr);gap:4px}
+  #nav .nav-section+.nav-section{border-top:1px solid var(--line);padding-top:6px}
+  .console-nav-controls{order:10;width:100%}
+  .nav-sketch{height:64px}
+}
+
 /* ===== css/ref.css ===== */
 /* Точки маршрута внутри карточки ветки. */
 .cpts{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
@@ -1836,9 +1872,9 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 .ref-main{min-width:0}
 .ref-side{display:flex;flex-direction:column;gap:10px}
 /* справочник: колонка фильтров — 320 px, содержимое — всё остальное; на узком экране фильтры над содержимым */
-body.ref-rail .cols{grid-template-columns:252px minmax(0,1fr) 320px}
+body.ref-rail .cols{grid-template-columns:minmax(0,1fr) 320px}
 @media not all and (min-width:1400.02px){
-  body.ref-rail .cols{grid-template-columns:252px minmax(0,1fr) 300px}
+  body.ref-rail .cols{grid-template-columns:minmax(0,1fr) 300px}
   body.ref-rail .rail{grid-column:auto;flex-direction:column}
 }
 @media(max-width:1000px){
