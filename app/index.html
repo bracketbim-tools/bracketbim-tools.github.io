@@ -14,8 +14,8 @@
      внутри файла (unsafe-inline), картинки — только data: и blob:. Проверка — test_browser.py. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>PML Console — AVEVA E3D automation in your browser</title>
-<script src="theme.js?v=2026.12.12-50812f"></script>
-<link rel="stylesheet" href="app.css?v=2026.12.12-50812f">
+<script src="theme.js?v=2026.12.12-22297f"></script>
+<link rel="stylesheet" href="app.css?v=2026.12.12-22297f">
 <meta name="description" content="Generate PML for AVEVA E3D 3.1.12 in your browser. Model masts, lighting poles, junction boxes, cabinets, cable routes and supports. Preview geometry before copying commands to E3D.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bracketBIM">
@@ -39,12 +39,8 @@
   <div class="brand">
     <!-- версия — под названием (07.10): её сверяют с присланной, а не читают каждый раз -->
     <div class="brand-t">
-      <h1><span class="ed-name">PML Console<span class="ed-tag" id="edTag" hidden>pro</span></span></h1>
-      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.12-50812f</span>
-    </div>
-    <div>
-      <div class="sub" data-i18n>Генератор команд для AVEVA E3D 2.1 — без установки, без сети</div>
-      <div class="brand-credit">© 2026 bracketBIM · Iurii Shchegolev, BIM engineer</div>
+      <h1><button class="console-brand-link" id="console-home-link" type="button" aria-label="Главная PML Console"><span class="ed-name">PML Console<span class="ed-tag" id="edTag" hidden>pro</span></span></button></h1>
+      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.12-22297f</span>
     </div>
   </div>
   <div class="console-nav-controls">
@@ -100,7 +96,15 @@
     <nav id="nav2" aria-label="Справочные страницы"></nav>
   </section>
 </header>
-<div class="cols">
+<main class="console-home" id="console-home" aria-labelledby="console-home-title">
+  <canvas class="console-plant" id="console-plant" width="1440" height="630" aria-hidden="true"></canvas>
+  <div class="console-home-copy">
+    <h2 id="console-home-title" tabindex="-1"><span>Генератор команд для</span><strong>AVEVA E3D 3.1.12</strong></h2>
+    <p>Бесплатно, в вашем браузере.</p>
+    <button class="console-home-action" id="home-tools" type="button"><span>Выбрать инструмент</span><i aria-hidden="true">→</i></button>
+  </div>
+</main>
+<div class="cols" id="console-workspace" hidden>
   <div class="main-col">
     <div class="card">
       <h2 id="rtitle">—</h2>
@@ -226,9 +230,10 @@
     </div>
   </aside>
 </div>
+<footer class="console-footer">© 2026 bracketBIM · Iurii Shchegolev, BIM engineer</footer>
 </div>
 
-<script type="module" src="app.js?v=2026.12.12-50812f"></script>
+<script type="module" src="app.js?v=2026.12.12-22297f"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0851624f4785441285ecee52cb3d31ef"}'></script>
 </body>
 </html>

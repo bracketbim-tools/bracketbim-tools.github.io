@@ -1,17 +1,17 @@
 /* ===== css/app.css ===== */
 :root{
-  --bg:#f4f5f7;
-  --surface:#ffffff;
-  --surface-2:#eceef1;
-  --surface-3:#e2e5e9;
-  --line:#d6dae0;
-  --line-strong:#b9bfc7;
+  --bg:#f3efe8;
+  --surface:#f8f5ef;
+  --surface-2:#ebe6dc;
+  --surface-3:#e2dbce;
+  --line:#d9d0c3;
+  --line-strong:#bcaf9f;
   --scroll:rgba(99,115,137,.30);--scroll-hover:rgba(99,115,137,.55);
-  --text:#161a20;
-  --text-2:#5c6673;
-  --text-3:#8a94a1;
-  --accent:#2257d6;
-  --accent-soft:#e8eefc;
+  --text:#292925;
+  --text-2:#56564e;
+  --text-3:#666459;
+  --accent:#385974;
+  --accent-soft:#dce6ea;
   /* Дисциплины: EL лавандовый, IN салатовый, TL зелёный.
      Заливка карточки и лотка на схеме — тот же цвет в 30% силы:
      густой фиолетовый забивал поля формы, лаванда читается спокойнее. */
@@ -37,11 +37,11 @@
   --bad:#c0392b;
   --bad-soft:#fbeae7;
   --bad-ink:#8e2318;
-  --code-bg:#f8f9fb;
-  --code-text:#1d2229;
-  --code-cmd:#1f4fbf;
-  --code-com:#79838f;
-  --code-path:#8a4b12;
+  --code-bg:#efeae1;
+  --code-text:#2e302b;
+  --code-cmd:#305672;
+  --code-com:#646959;
+  --code-path:#805022;
   --radius:10px;
   --radius-sm:7px;
   --mono:"JetBrains Mono","SF Mono","Cascadia Mono","Consolas",ui-monospace,monospace;
@@ -162,10 +162,11 @@ header{
 /* Тень появляется, когда под шапку заехало содержимое. Меняет только
    отрисовку, не размеры — поэтому ничего не дёргается. */
 body.scrolled header{box-shadow:0 6px 16px -10px rgba(16,20,28,.5)}
-.brand{flex:1;min-width:260px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.brand{flex:none;display:flex;align-items:center}
+#top .console-nav-controls{margin-right:auto}
 h1{font-size:17px;font-weight:650;letter-spacing:-.2px;margin:0;display:flex;align-items:center;gap:10px}
-.sub{color:var(--text-3);font-size:12.5px}
-.brand-credit{color:var(--accent);font-size:11.5px;font-weight:600;letter-spacing:.01em}
+.console-footer{border-top:1px solid var(--line);margin-top:16px;padding:13px 0;color:var(--text-2);font-size:11.5px}
+.console-brand-link{border:0;background:transparent;padding:0;color:inherit;font:inherit;cursor:pointer}
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tag{
   font-size:11px;letter-spacing:.3px;color:var(--text-2);
@@ -1713,7 +1714,7 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 
 /* Меню верхней панели. Описания читаются отдельно от списка инструментов. */
 .console-nav-controls{display:flex;gap:4px;align-items:center}
-.console-nav-controls button{display:flex;gap:9px;align-items:center;font:inherit;font-weight:650;
+.console-nav-controls button{display:flex;gap:9px;align-items:center;font:600 12.5px/1.5 var(--mono);
   color:var(--text);background:transparent;border:0;border-radius:var(--radius-sm);padding:7px 10px;cursor:pointer}
 .console-nav-controls button:hover{background:var(--surface-2)}
 .console-nav-controls button[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
@@ -1766,8 +1767,40 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
   .cbrief{flex-wrap:wrap}
   #nav{grid-template-columns:minmax(0,1fr);gap:4px}
   #nav .nav-section+.nav-section{border-top:1px solid var(--line);padding-top:6px}
-  .console-nav-controls{order:10;width:100%}
+  #top{gap:7px 9px}
+  .console-nav-controls{gap:0}
+  .console-nav-controls button{padding-inline:7px}
   .nav-sketch{height:64px}
+}
+
+/* Стартовый экран внутри консоли. Чертёж не участвует в раскладке. */
+.console-home[hidden],#console-workspace[hidden]{display:none}
+.console-home{isolation:isolate;position:relative;display:grid;place-items:center;min-height:min(67vh,680px);
+  min-height:min(67svh,680px);overflow:hidden;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(160deg,var(--surface) 30%,var(--surface-2));text-align:center}
+.console-home::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,var(--surface) 14%,transparent 66%)}
+.console-plant{position:absolute;inset:auto 0 0;width:100%;height:auto;max-height:100%;object-fit:cover;
+  object-position:50% 100%;z-index:-2;color:var(--accent);opacity:.57}
+.console-home-copy{padding:42px 18px 98px}
+.console-home h2{margin:0;color:var(--text);font:500 clamp(26px,4.2vw,56px)/1.07 Georgia,Cambria,serif;
+  letter-spacing:-.043em}
+.console-home h2 span,.console-home h2 strong{display:block}
+.console-home h2 strong{font:inherit;margin-top:3px}
+.console-home p{margin:14px 0 24px;color:var(--text-2);font-size:clamp(14px,1.8vw,20px)}
+.console-home-action{display:inline-flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid var(--accent);
+  border-radius:8px;color:var(--accent);background:var(--accent-soft);font:600 13px/1.5 var(--ui);cursor:pointer}
+.console-home-action i{font-style:normal}
+.console-home-action:hover{background:var(--surface-3)}
+.console-home-action:focus-visible,.console-brand-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.console-on-home .wrap{min-height:100vh;display:flex;flex-direction:column}
+body.console-on-home .console-footer{margin-top:auto}
+body.console-on-home .console-home{margin-bottom:20px}
+@media(max-width:620px){
+  .console-home{min-height:430px}
+  .console-home-copy{padding-bottom:105px}
+  .console-plant{width:160%;left:-30%}
+  .console-footer{padding-block:9px}
 }
 
 /* ===== css/ref.css ===== */
