@@ -1788,8 +1788,8 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 
 /* Стартовый экран внутри консоли. Чертёж не участвует в раскладке. */
 .console-home[hidden],#console-workspace[hidden]{display:none}
-.console-home{isolation:isolate;position:relative;display:grid;place-items:center;min-height:min(67vh,680px);
-  min-height:min(67svh,680px);overflow:hidden;border:1px solid var(--line);border-radius:16px;
+.console-home{isolation:isolate;position:relative;display:grid;place-items:center;
+  overflow:hidden;border:1px solid var(--line);border-radius:16px;
   background:linear-gradient(160deg,var(--surface) 30%,var(--surface-2));text-align:center}
 .console-home::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse at 50% 40%,var(--surface) 14%,transparent 66%)}
@@ -1806,14 +1806,17 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 .console-home-action i{font-style:normal}
 .console-home-action:hover{background:var(--surface-3)}
 .console-home-action:focus-visible,.console-brand-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-body.console-on-home .wrap{min-height:100vh;display:flex;flex-direction:column}
-body.console-on-home .console-footer{margin-top:auto}
-body.console-on-home .console-home{margin-bottom:20px}
+body.console-on-home .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:12px;padding-bottom:0}
+body.console-on-home #top{margin-bottom:0}
+body.console-on-home .console-home{flex:1 0 auto}
+body.console-on-home .console-footer{margin-top:0}
 @media(max-width:620px){
-  .console-home{min-height:430px}
   .console-home-copy{padding-bottom:105px}
   .console-plant{width:160%;left:-30%}
   .console-footer{padding-block:9px}
+}
+@media(max-height:620px){
+  .console-home-copy{padding-block:16px}
 }
 
 /* ===== css/ref.css ===== */
