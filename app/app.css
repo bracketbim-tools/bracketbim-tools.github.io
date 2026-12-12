@@ -686,26 +686,6 @@ nav button[aria-current]{background:var(--accent-soft);color:var(--accent);font-
   border-radius:var(--radius) var(--radius) 0 0;
 }
 
-/* Поле фильтра. Боковые отступы — те же 16px, что у заголовка: иначе поле
-   стоит не по одной линии с надписью. Лупа — внутри поля: сбоку она
-   съедала ширину у ввода. */
-.navq{position:relative;padding:12px 16px 12px}
-.navq svg{
-  position:absolute;left:25px;top:20px;
-  width:13px;height:13px;stroke:var(--text-3);
-  stroke-width:2;fill:none;stroke-linecap:round;pointer-events:none;
-}
-.navq input{
-  display:block;width:100%;font-family:var(--ui);font-size:12px;
-  padding:5px 8px 5px 26px;
-  border:1px solid var(--line);border-radius:var(--radius-sm);
-  background:var(--surface-2);color:var(--text);
-}
-.navq input::placeholder{color:var(--text-3)}
-.navq input:hover{border-color:var(--line-strong)}
-/* Крестик очистки у type=search в вебките — свой, чтобы не спорил с темой */
-.navq input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-
 /* Пункт: название, под ним — метка состояния. Справа метка отнимала треть
    строки и обрезала название ровно тем словом, которым оно отличается от
    соседей. */
@@ -805,7 +785,6 @@ nav button.nav-item.nav-locked:hover{background:none}
 .nav-aside > summary:hover{background:var(--surface-2);color:var(--text-2)}
 .nav-aside > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.nav-empty{padding:14px 10px;font-size:12.5px;color:var(--text-3)}
 
 /* ---------- страница «С чего начать» ----------
    Сценарий — карточка: заголовок задачи, зачем она, и шаги-кнопки.
@@ -1726,15 +1705,10 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 .console-menu[hidden],.console-tool-detail[hidden]{display:none}
 #tools-menu{display:flex;flex-direction:column;max-height:var(--menu-height,65dvh)}
 #tools-menu[hidden]{display:none}
-#tools-menu .navq{flex:none}
-.console-menu .navq{border-bottom:1px solid var(--line)}
-.console-menu .navq input{padding-right:44px;background:transparent}
-.console-menu kbd{position:absolute;right:24px;top:17px;font-size:10px;color:var(--text-2);pointer-events:none}
 .console-menu-body{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(270px,1fr);
   overflow-y:auto;overscroll-behavior:contain;min-height:0}
 #nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:8px;padding:12px}
 #nav .grp{padding:4px 8px 8px;text-transform:none;font-size:12px;color:var(--text-2)}
-#nav .nav-empty{grid-column:1/-1}
 #nav .nav-item{display:grid;grid-template-columns:18px minmax(0,1fr);align-content:start;gap:3px 9px;
   padding:9px 8px;text-align:left;background:transparent;font-size:13px;font-weight:650}
 #nav .nav-item::before{display:none}
@@ -1746,7 +1720,18 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 #nav :is(.nav-title,.nav-caption,.nav-badge){grid-column:2}
 #nav .nav-badge{justify-self:start}
 .nav-caption{font-size:11.5px;font-weight:400;color:var(--text-2)}
-.console-tool-detail{padding:18px 20px 10px;background:var(--surface-2);min-width:0}
+.console-tool-detail{display:flex;flex-direction:column;padding:18px 20px 10px;background:var(--surface-2);min-width:0}
+.project-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 0 0;
+  margin-top:auto;border-top:1px solid var(--line);max-width:320px}
+.project-shortcuts a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;text-align:center;
+  min-width:0;min-height:44px;padding:4px 1px;border-radius:8px;color:var(--text-2);font-size:10px;font-weight:600;text-decoration:none}
+.project-shortcuts a:hover{background:var(--surface);color:var(--text)}
+.project-shortcuts a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.project-shortcuts svg,.project-bim{display:block;width:24px;height:24px}
+.project-bim{color:var(--accent);font:700 16px/24px var(--mono)}
+.project-shortcuts a:nth-child(2) svg{fill:none;stroke:var(--accent);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.console-tool-detail #tool-open{align-self:flex-start}
+
 .console-tool-detail h2{margin:0;font-size:16px;line-height:1.3}
 .console-tool-detail p{margin:6px 0 10px;color:var(--text-2);font-size:12px;line-height:1.45}
 .console-tool-detail dl{margin:0 0 10px;font-size:11.5px}
