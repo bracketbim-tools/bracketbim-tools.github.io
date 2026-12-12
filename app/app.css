@@ -165,7 +165,19 @@ body.scrolled header{box-shadow:0 6px 16px -10px rgba(16,20,28,.5)}
 .brand{flex:none;display:flex;align-items:center}
 #top .console-nav-controls{margin-right:auto}
 h1{font-size:17px;font-weight:650;letter-spacing:-.2px;margin:0;display:flex;align-items:center;gap:10px}
-.console-footer{border-top:1px solid var(--line);margin-top:16px;padding:13px 0;color:var(--text-2);font-size:11.5px}
+.console-footer{border-top:1px solid var(--line);margin-top:16px;padding:14px 0 18px;color:var(--text-2);font-size:12px}
+.console-footer-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+.console-footer a{display:inline-flex;align-items:center;gap:7px;min-height:28px;color:var(--text);text-decoration:none}
+.console-footer a:hover{text-decoration:underline}
+.console-footer svg{display:block;width:19px;height:19px}
+.console-footer p{margin:8px 0 0;max-width:90ch;line-height:1.55}
+.console-theme-toggle{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);
+  border-radius:var(--radius-sm);background:var(--surface);color:var(--text);cursor:pointer}
+.console-theme-toggle:hover{background:var(--surface-2)}
+.console-theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.console-theme-toggle .theme-sun,:root[data-theme=dark] .console-theme-toggle .theme-moon{display:none}
+:root[data-theme=dark] .console-theme-toggle .theme-sun{display:block}
+.console-theme-toggle:focus-visible,.console-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .console-brand-link{border:0;background:transparent;padding:0;color:inherit;font:inherit;cursor:pointer}
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tag{
@@ -755,17 +767,6 @@ nav button.nav-item.nav-locked:hover{background:none}
 .demo-sample[hidden]{display:none}
 #code.demo-sample-code{opacity:.72}
 .theme[hidden]{display:none}
-/* демо: YouTube (Watch) и Telegram (Follow) в строку в правом нижнем углу (24.10, пользователь: «меньше, ниже, в строчку,
-   при наведении обводка оранжевым, как в коробке» — #f0892a, .bnode.boxrow:hover); дискеты КНК в демо нет */
-.demo-fab{position:fixed;right:18px;bottom:16px;z-index:70;display:flex;flex-direction:row;align-items:center;gap:6px}
-.demo-fab-b{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 9px;border-radius:999px;text-decoration:none;
-  font-weight:650;font-size:12px;color:var(--text);background:var(--surface);border:1px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.22);
-  transition:border-color .15s,box-shadow .15s}
-.demo-fab-b:hover{border-color:#f0892a;box-shadow:0 0 0 1px #f0892a,0 3px 10px rgba(0,0,0,.22)}
-.demo-fab-b:focus-visible{outline:2px solid #f0892a;outline-offset:2px}
-.demo-fab-b svg{height:16px;width:auto;display:block}
-@media (max-width:520px){.demo-fab{max-width:calc(100% - 36px);flex-wrap:wrap;justify-content:flex-end}}
-@media print{.demo-fab{display:none}}
 #top .tag-build[hidden], #top .tags[hidden]{display:none}
 .demo-card .demo-legal{font-size:11.5px;color:var(--text-3)}
 
@@ -786,7 +787,28 @@ nav button.nav-item.nav-locked:hover{background:none}
 .nav-aside > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 
-/* ---------- страница «С чего начать» ----------
+/* ---------- иллюстрированное руководство ---------- */
+.guide-intro{max-width:71ch;margin:4px 0 24px}
+.guide-intro h3{margin:0;color:var(--text);font:500 clamp(20px,3vw,34px)/1.16 Georgia,Cambria,serif}
+.guide-intro p{margin:9px 0 0;color:var(--text-2);line-height:1.55}
+.guide-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-video{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.guide-video-preview{position:relative;display:grid;place-items:center;min-height:140px;padding:8px 8px 35px;
+  border-radius:var(--radius) var(--radius) 0 0;background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.guide-video-preview:hover{color:var(--text)}
+.guide-video-sketch{width:100%;height:118px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.guide-video-play{position:absolute;bottom:10px;left:12px;display:inline-flex;align-items:center;gap:8px;
+  border-radius:5px;padding:5px 8px;background:var(--surface);color:var(--text);font-weight:600}
+.guide-video-play::before{content:'';border-block:4px solid transparent;border-inline-start:6px solid currentColor}
+.guide-video-body{display:flex;align-items:flex-start;flex:1;flex-direction:column;gap:9px;padding:13px 15px 15px}
+.guide-video-body h4{margin:0;color:var(--text);font-size:15px}
+.guide-steps{margin:0;padding-inline-start:20px;line-height:1.5;color:var(--text-2)}
+.guide-steps li+li{margin-top:5px}
+.guide-video-body button{margin-top:auto}
+.guide-video-preview:focus-visible,.guide-video-body button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:680px){.guide-video-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- сценарии руководства ----------
    Сценарий — карточка: заголовок задачи, зачем она, и шаги-кнопки.
    Кнопка, а не ссылка: клик переключает инструмент, а не уводит куда-то. */
 .flow{
@@ -1696,7 +1718,7 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 .console-nav-controls button{display:flex;gap:9px;align-items:center;font:600 12.5px/1.5 var(--mono);
   color:var(--text);background:transparent;border:0;border-radius:var(--radius-sm);padding:7px 10px;cursor:pointer}
 .console-nav-controls button:hover{background:var(--surface-2)}
-.console-nav-controls button[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+.console-nav-controls button:is([aria-expanded=true],[aria-current=page]){background:var(--accent-soft);color:var(--accent)}
 .console-nav-controls i{width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;
   transform:rotate(45deg);margin:0 1px 3px}
 .console-nav-controls [aria-expanded=true] i{transform:rotate(225deg);margin:3px 1px 0}
@@ -1742,7 +1764,7 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 #tool-open:hover{text-decoration:underline}
 #tool-open i{font-style:normal;margin-left:8px}
 .nav-sketch{width:100%;height:90px;color:var(--accent);opacity:.78;stroke-width:1.5}
-.console-help{inset-inline-start:auto;width:min(310px,100%);max-height:var(--menu-height,65dvh);overflow-y:auto}
+.console-commands{inset-inline-start:auto;width:min(310px,100%);max-height:var(--menu-height,65dvh);overflow-y:auto}
 .console-nav-controls button:focus-visible,#tool-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:980px){
   .console-menu-body{grid-template-columns:minmax(0,1fr)}
