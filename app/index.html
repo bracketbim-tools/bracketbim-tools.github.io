@@ -14,8 +14,9 @@
      внутри файла (unsafe-inline), картинки — только data: и blob:. Проверка — test_browser.py. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>PML Console — AVEVA E3D automation in your browser</title>
-<script src="theme.js?v=2026.12.12-8c47d7"></script>
-<link rel="stylesheet" href="app.css?v=2026.12.12-8c47d7">
+<script src="theme.js?v=2026.12.12-1e58a6"></script>
+<link rel="stylesheet" href="app.css?v=2026.12.12-1e58a6">
+<script type="module" blocking="render" src="app.js?v=2026.12.12-1e58a6"></script>
 <meta name="description" content="Generate PML for AVEVA E3D 3.1.12 in your browser. Model masts, lighting poles, junction boxes, cabinets, cable routes and supports. Preview geometry before copying commands to E3D.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bracketBIM">
@@ -40,13 +41,13 @@
     <!-- версия — под названием (07.10): её сверяют с присланной, а не читают каждый раз -->
     <div class="brand-t">
       <h1><button class="console-brand-link" id="console-home-link" type="button" aria-label="Главная PML Console"><span class="ed-name">PML Console<span class="ed-tag" id="edTag" hidden>pro</span></span></button></h1>
-      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.12-8c47d7</span>
+      <span class="tag-build" title="Дата сборки и хеш исходников. Сверьте с тем, что прислано последним: почта версий не хранит."><span>версия</span> 2026.12.12-1e58a6</span>
     </div>
   </div>
   <div class="console-nav-controls">
     <button id="guide-trigger" type="button">Руководство</button>
     <button id="tools-trigger" type="button" aria-expanded="false" aria-controls="tools-menu"><span>Инструменты</span><i aria-hidden="true"></i></button>
-    <button id="commands-trigger" type="button" aria-expanded="false" aria-controls="commands-menu"><span>Команды</span><i aria-hidden="true"></i></button>
+    <button id="commands-trigger" type="button">Команды</button>
   </div>
   <!-- приложение (24.10, 62-pwa.js): «Установить» и «Обновить» — только веб-версия и только когда есть что делать;
        «Что нового» — всегда, точка горит, пока новое не открыто -->
@@ -81,11 +82,8 @@
       </aside>
     </div>
   </section>
-  <section class="console-menu console-commands" id="commands-menu" aria-labelledby="commands-trigger" hidden>
-    <nav id="nav2" aria-label="Команды"></nav>
-  </section>
 </header>
-<main class="console-home" id="console-home" aria-labelledby="console-home-title">
+<main class="console-home" id="console-home" aria-labelledby="console-home-title" hidden>
   <canvas class="console-plant" id="console-plant" width="1440" height="630" aria-hidden="true"></canvas>
   <div class="console-home-copy">
     <h2 id="console-home-title" tabindex="-1"><span>Генератор команд для</span><strong>AVEVA E3D 3.1.12</strong></h2>
@@ -106,6 +104,7 @@
           <span>Форма восстановлена с прошлого раза.</span>
           <button type="button" class="btn ghost small" id="reset">Начать с чистой</button>
         </div>
+        <nav id="nav2" class="console-reference-nav" aria-label="Справочник" hidden></nav>
         <div id="rdesc" class="rdesc"></div>
         <div id="fields"></div>
       </div>
@@ -228,7 +227,7 @@
 </footer>
 </div>
 
-<script type="module" src="app.js?v=2026.12.12-8c47d7"></script>
+
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0851624f4785441285ecee52cb3d31ef"}'></script>
 </body>
 </html>
