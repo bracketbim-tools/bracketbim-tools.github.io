@@ -162,6 +162,8 @@ header{
 /* Тень появляется, когда под шапку заехало содержимое. Меняет только
    отрисовку, не размеры — поэтому ничего не дёргается. */
 body.scrolled header{box-shadow:0 6px 16px -10px rgba(16,20,28,.5)}
+body.scrolled:not(.win) #top::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 .brand{flex:none;display:flex;align-items:center}
 #top .console-nav-controls{margin-right:auto}
 h1{font-size:17px;font-weight:650;letter-spacing:-.2px;margin:0;display:flex;align-items:center;gap:10px}
@@ -1143,9 +1145,9 @@ summary::-webkit-details-marker{display:none}
 /* Маркер «+ / −» — только у тех details, которые его ждут.
    Без исключений правило протекало в предупреждение об откате
    (плюс появлялся перед иконкой) и в таблицу размеров примитива. */
-details:not(.notice):not(.dims):not(.nav-aside) > summary::before{
+details:not(.notice,.dims,.nav-aside,.ref-later) > summary::before{
   content:'+';font-family:var(--mono);color:var(--text-3);font-size:14px}
-details:not(.notice):not(.dims):not(.nav-aside)[open] > summary::before{content:'−'}
+details:not(.notice,.dims,.nav-aside,.ref-later)[open] > summary::before{content:'−'}
 summary:hover{color:var(--text)}
 details .body{padding:0 16px 16px;border-top:1px solid var(--line);padding-top:14px}
 details p{margin:0 0 11px;font-size:13px;color:var(--text-2)}
@@ -1837,6 +1839,7 @@ body.console-on-home .console-home{margin-bottom:20px}
 .ref-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 0 14px;
   border-bottom:1px solid var(--line);margin-bottom:16px}
 .ref-leg{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-3)}
+.ref-leg .pill{flex:none;white-space:nowrap}
 
 .ref-sec{margin-bottom:26px}
 .ref-sec h3{margin:0 0 4px;font-size:13.5px;font-weight:600;color:var(--text)}
