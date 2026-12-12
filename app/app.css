@@ -1730,7 +1730,7 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 #tools-menu{display:flex;flex-direction:column;max-height:var(--menu-height,65dvh)}
 #tools-menu[hidden]{display:none}
 .console-menu-body{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(270px,1fr);
-  overflow-y:auto;overscroll-behavior:contain;min-height:0}
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-height:0}
 #nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:8px;padding:12px}
 #nav .grp{padding:4px 8px 8px;text-transform:none;font-size:12px;color:var(--text-2)}
 #nav .nav-item{display:grid;grid-template-columns:18px minmax(0,1fr);align-content:start;gap:3px 9px;
@@ -1765,7 +1765,23 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
 #tool-open{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;font-weight:650;padding:4px 0;cursor:pointer}
 #tool-open:hover{text-decoration:underline}
 #tool-open i{font-style:normal;margin-left:8px}
-.nav-sketch{width:100%;height:90px;color:var(--accent);opacity:.78;stroke-width:1.5}
+.nav-sketch{width:100%;height:100%;color:var(--accent);opacity:.78;stroke-width:1.5}
+.tool-copy-stack{display:grid}
+.tool-copy-stack>div{grid-area:1/1;min-width:0}
+.tool-copy-measure{visibility:hidden;pointer-events:none}
+#tool-figure{height:clamp(128px,16vw,185px);flex:none;margin-block:4px 10px}
+.tool-animation{display:block;width:100%;height:100%;object-fit:contain}
+:root[data-theme=dark] .tool-animation{filter:brightness(1.48)}
+.guide-video-preview .tool-animation{height:118px}
+.flow-illustrated{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,26%,245px);gap:10px;align-items:center}
+.flow-content{min-width:0}
+.flow-animation{position:relative;width:100%;height:112px;padding:0 0 8px;border:0;border-radius:var(--radius-sm);
+  background:transparent;color:var(--accent);cursor:pointer}
+.flow-animation:hover{background:var(--surface)}
+.flow-animation:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.flow-animation::after{content:'';position:absolute;inset:auto 5px 5px auto;width:0;height:0;
+  border-block:4px solid transparent;border-inline-start:6px solid currentColor}
+@media(max-width:540px){.flow-illustrated{grid-template-columns:minmax(0,1fr)}.flow-animation{height:108px}}
 .console-reference-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .console-reference-nav[hidden]{display:none}
 .console-reference-nav .nav-item{width:auto;padding:5px 9px;border-radius:var(--radius-sm)}
@@ -1783,7 +1799,7 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
   #top{gap:7px 9px}
   .console-nav-controls{gap:0}
   .console-nav-controls button{padding-inline:7px}
-  .nav-sketch{height:64px}
+  #tool-figure{height:150px}
 }
 
 /* Стартовый экран внутри консоли. Чертёж не участвует в раскладке. */
