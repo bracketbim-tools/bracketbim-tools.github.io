@@ -383,7 +383,7 @@ footer .legal{margin-top:10px;font-size:12.5px;line-height:1.55}
   <div class="cols">
     <div>
       <a class="logo" href="#/"><span>bracket<b>PML</b></span></a>
-      <p>Открытая библиотека PML для AVEVA E3D 2.1. Каждый статус заработан: проверкой в настоящей модели E3D 2.1 либо честной пометкой «ещё не проверено» — порядок доверия: проверка в E3D, затем <code>$Q</code> на живой машине, затем документация, затем реальный код, затем рассуждение.</p>
+      <p>Открытая библиотека PML для AVEVA E3D 2.1 и 3.1.12. Каждый статус заработан: проверкой в настоящей модели E3D одной из этих версий либо честной пометкой «ещё не проверено» — порядок доверия: проверка в E3D, затем <code>$Q</code> на живой машине, затем документация, затем реальный код, затем рассуждение.</p>
     </div>
     <div><h4>Библиотека</h4><ul>
       <li><a href="#/register">Реестр команд</a></li><li><a href="#/modules">Модули</a></li>
@@ -540,7 +540,7 @@ function renderHome(){
     '<div class="wrap"><section class="hero">' +
       '<div class="kicker">Справочник PML · целевая версия <b>AVEVA E3D 3.1.12</b></div>' +
       '<h1>PML <em>проверенный</em> —<br>не угаданный.</h1>' +
-      '<p class="lead">' + D.total + ' команды, ' + (c.ok + c.bad + c.mac) + ' из них проверены в E3D 2.1. Безопасные приёмы с пробой для вашего E3D и ловушки, найденные на своём опыте. Ищите по команде — или вставьте ошибку, которую только что выдал E3D.</p>' +
+      '<p class="lead">' + D.total + ' команды, ' + (c.ok + c.bad + c.mac) + ' из них проверены в настоящем E3D — в 2.1, часть и в 3.1.12. Безопасные приёмы с пробой для вашего E3D и ловушки, найденные на своём опыте. Ищите по команде — или вставьте ошибку, которую только что выдал E3D.</p>' +
       '<div class="search" role="search">' + ICON.lens + '<label class="sr" for="q">Поиск по библиотеке</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="UNDODB, «Invalid syntax», откат…"><div class="hint"><button class="clear" id="clr" type="button" hidden>Сбросить</button><kbd>/</kbd></div></div>' +
       '<div class="try">Например: ' + TRY.map(t => '<button class="chip" type="button" data-try="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
       '<div class="stbar" id="stbar"><button class="stb st-all" type="button" data-st="" aria-pressed="false"><span class="n">' + D.total + '</span><span class="l"><span class="dot"></span>Все команды</span><span class="m">Все строки реестра, любой статус.</span></button>' + ORDER.map(s => '<button class="stb st-' + s + '" type="button" data-st="' + s + '" aria-pressed="false"><span class="n">' + c[s] + '</span><span class="l"><span class="dot"></span>' + esc(ST[s].name) + '</span><span class="m">' + esc(ST[s].means) + '</span></button>').join('') + '</div>' +
@@ -806,7 +806,7 @@ function renderSyntax(key){
 /* ---------- test report ---------- */
 function renderReport(){
   app.innerHTML = '<div class="wrap"><div class="art"><article><div class="crumb"><a href="#/">bracketPML</a><span>/</span>Отчёт о проверке</div><h1>Прислать отчёт о проверке</h1>' +
-    '<p class="sum">Реестр растёт из проверок в E3D 2.1. Ваш результат важнее всего, когда он расходится с нашим, — и на любой версии, кроме 2.1.</p><div class="prose">' +
+    '<p class="sum">Реестр растёт из проверок в настоящем E3D — пока в 2.1 и 3.1.12. Ваш результат важнее всего, когда он расходится с нашим, — и на версии, которую мы ещё не запускали.</p><div class="prose">' +
     '<h2>Пять вещей, которые делают отчёт полезным</h2><ol><li><strong>Версия E3D</strong> — Help → About.</li><li><strong>Что запускали</strong> — строки как есть.</li><li><strong>Как</strong> — набрали руками, обычной вставкой или через Paste as Macro.</li><li><strong>Что выдал E3D</strong> — дословно, с номерами ошибок вроде <code>(2,109)</code> и строкой с «крышечками» <code>^^</code>.</li><li><strong>Что проверили после</strong> — <code>Q ATT</code>, <code>Q MEM</code>, 3D-вид.</li></ol>' +
     '<p>Уберите имена проекта и пути, которыми не хотите делиться, — реестру нужны только команда и ответ.</p>' +
     '<h2>Что будет дальше</h2><p>Где можем, повторяем у себя, и результат попадает в реестр с версией и датой. Самый полезный отчёт — тот, что противоречит реестру: если ошиблись мы, он становится мифом, а если правы оба — пометкой о версии.</p></div>' +
@@ -820,7 +820,7 @@ function renderReport(){
 /* ---------- start here ---------- */
 function renderStart(){
   app.innerHTML = '<div class="wrap"><div class="art"><article><div class="crumb"><a href="#/">bracketPML</a><span>/</span>С чего начать</div><h1>С чего начать</h1>' +
-    '<p class="sum">Пять шагов от «E3D 2.1 открыт» до «мой ответ — в реестре». Десять минут; в модели ничего не остаётся.</p><div class="prose">' +
+    '<p class="sum">Пять шагов от «E3D открыт» до «мой ответ — в реестре». Десять минут; в модели ничего не остаётся.</p><div class="prose">' +
     '<h2>1 · Откройте окно Commands</h2><p>В E3D: <strong>Home → Windows → Commands</strong>. Окно по умолчанию скрыто. Всё из этой библиотеки набирается или вставляется туда.</p>' +
     '<h2>2 · Выберите строку</h2><p>Ищите в реестре по команде — или вставьте дословную ошибку, которую только что напечатал E3D. У каждой строки статус: <strong>Проверено</strong> — запущено в E3D 2.1; <strong>Ошибка</strong> — запущено и дало ошибку, не используйте, в строке сказано, чем заменить; <strong>По документации</strong> и <strong>Встречено в коде</strong> ещё ждут проверки.</p>' +
     '<h2>3 · Запустите пробу</h2><p>У каждого модуля есть <code>probe.pmlmac</code> — несколько строк, показывающих поведение в <em>вашем</em> E3D под меткой отката. Откройте файл, скопируйте всё, правый клик в окне Commands → <strong>Paste as Macro</strong>. В конце проба откатывает себя сама.</p>' +
@@ -848,7 +848,7 @@ function renderMistakes(){
 function recentHTML(){
   if(!D.recent || !D.recent.length) return '';
   const pillFor = k => ST[k] ? '<span class="pill st-' + k + '">' + esc(ST[k].name) + '</span>' : '<span class="pill k">' + esc(k) + '</span>';
-  return '<section class="blk"><div class="blk-h"><div><div class="num">CHANGELOG</div><h2>Недавно проверено</h2><p>Последние смены статуса и новые строки — из публичного <a href="' + esc(D.repo) + '/blob/main/CHANGELOG.md">CHANGELOG</a>. Статус меняется только после проверки в E3D 2.1.</p></div></div>' +
+  return '<section class="blk"><div class="blk-h"><div><div class="num">CHANGELOG</div><h2>Недавно проверено</h2><p>Последние смены статуса и новые строки — из публичного <a href="' + esc(D.repo) + '/blob/main/CHANGELOG.md">CHANGELOG</a>. Статус меняется только после проверки в настоящем E3D.</p></div></div>' +
     '<div class="rows">' + D.recent.map(x => '<div class="row rrow"><span class="cmd">' + esc(x.cmd) + '</span>' +
       (x.fk ? '<span class="what">' + esc(ST[x.fk] ? ST[x.fk].name : x.from) + ' →</span>' : '<span class="what">новая строка</span>') +
       pillFor(x.tk) + '<span class="when">' + esc(x.date) + '</span></div>').join('') + '</div></section>';

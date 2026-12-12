@@ -383,7 +383,7 @@ footer .legal{margin-top:10px;font-size:12.5px;line-height:1.55}
   <div class="cols">
     <div>
       <a class="logo" href="#/"><span>bracket<b>PML</b></span></a>
-      <p>An open library of PML for AVEVA E3D 2.1. Every status is earned: from a test in a real E3D 2.1 model, or explicitly marked as not yet tested — the order of trust is a test in E3D, then <code>$Q</code> on the real machine, then documentation, then real code, then reasoning.</p>
+      <p>An open library of PML for AVEVA E3D 2.1 and 3.1.12. Every status is earned: from a test in a real E3D model of one of these versions, or explicitly marked as not yet tested — the order of trust is a test in E3D, then <code>$Q</code> on the real machine, then documentation, then real code, then reasoning.</p>
     </div>
     <div><h4>Library</h4><ul>
       <li><a href="#/register">Command register</a></li><li><a href="#/modules">Modules</a></li>
@@ -540,7 +540,7 @@ function renderHome(){
     '<div class="wrap"><section class="hero">' +
       '<div class="kicker">PML reference · target platform <b>AVEVA E3D 3.1.12</b></div>' +
       '<h1>PML, <em>tested</em> —<br>not guessed.</h1>' +
-      '<p class="lead">' + D.total + ' commands, ' + (c.ok + c.bad + c.mac) + ' of them tested in E3D 2.1, safe patterns with a probe for your own E3D, and the traps we found the hard way. Search by command — or paste the error E3D just printed.</p>' +
+      '<p class="lead">' + D.total + ' commands, ' + (c.ok + c.bad + c.mac) + ' of them tested in a real E3D — in 2.1, and some in 3.1.12 as well. Safe patterns with a probe for your own E3D, and the traps we found the hard way. Search by command — or paste the error E3D just printed.</p>' +
       '<div class="search" role="search">' + ICON.lens + '<label class="sr" for="q">Search the library</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="UNDODB, «Invalid syntax», rollback…"><div class="hint"><button class="clear" id="clr" type="button" hidden>Clear</button><kbd>/</kbd></div></div>' +
       '<div class="try">Try: ' + TRY.map(t => '<button class="chip" type="button" data-try="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
       '<div class="stbar" id="stbar"><button class="stb st-all" type="button" data-st="" aria-pressed="false"><span class="n">' + D.total + '</span><span class="l"><span class="dot"></span>All commands</span><span class="m">Every row of the register, any status.</span></button>' + ORDER.map(s => '<button class="stb st-' + s + '" type="button" data-st="' + s + '" aria-pressed="false"><span class="n">' + c[s] + '</span><span class="l"><span class="dot"></span>' + esc(ST[s].name) + '</span><span class="m">' + esc(ST[s].means) + '</span></button>').join('') + '</div>' +
@@ -806,7 +806,7 @@ function renderSyntax(key){
 /* ---------- test report ---------- */
 function renderReport(){
   app.innerHTML = '<div class="wrap"><div class="art"><article><div class="crumb"><a href="#/">bracketPML</a><span>/</span>Test report</div><h1>Send a test report</h1>' +
-    '<p class="sum">The register grows from tests in E3D 2.1. Your result matters most when it differs from ours — and on any version other than 2.1.</p><div class="prose">' +
+    '<p class="sum">The register grows from tests in a real E3D — so far in 2.1 and 3.1.12. Your result matters most when it differs from ours — and on a version we have not run yet.</p><div class="prose">' +
     '<h2>Five things that make it useful</h2><ol><li><strong>E3D version</strong> — Help → About.</li><li><strong>What you ran</strong> — the exact lines.</li><li><strong>How</strong> — typed, plain paste, or Paste as Macro.</li><li><strong>What E3D printed</strong> — word for word, with error numbers like <code>(2,109)</code> and the caret line <code>^^</code>.</li><li><strong>What you checked afterwards</strong> — <code>Q ATT</code>, <code>Q MEM</code>, the 3D view.</li></ol>' +
     '<p>Remove project names and paths you do not want to share — the register needs only the command and the answer.</p>' +
     '<h2>What happens next</h2><p>We repeat it on our side where we can, and it goes into the register with its version and date. A report that contradicts the register is the most useful kind: it becomes a myth when we were wrong, or a version note when both answers are right.</p></div>' +
@@ -820,7 +820,7 @@ function renderReport(){
 /* ---------- start here ---------- */
 function renderStart(){
   app.innerHTML = '<div class="wrap"><div class="art"><article><div class="crumb"><a href="#/">bracketPML</a><span>/</span>Start here</div><h1>Start here</h1>' +
-    '<p class="sum">Five steps from «E3D 2.1 is open» to «my answer is in the register». Ten minutes, nothing stays in the model.</p><div class="prose">' +
+    '<p class="sum">Five steps from «E3D is open» to «my answer is in the register». Ten minutes, nothing stays in the model.</p><div class="prose">' +
     '<h2>1 · Open the Commands window</h2><p>In E3D: <strong>Home → Windows → Commands</strong>. The window is hidden by default. Everything in this library is typed or pasted there.</p>' +
     '<h2>2 · Pick a row</h2><p>Search the register by the command — or paste the exact error E3D just printed. Each row carries a status: <strong>Verified</strong> ran in E3D 2.1; <strong>Fails</strong> ran and gave an error — do not use it, the row says what to use instead; <strong>Documented</strong> and <strong>Seen in code</strong> are still waiting for a test.</p>' +
     '<h2>3 · Run a probe</h2><p>Every module ships with a <code>probe.pmlmac</code> — a few lines that show the behaviour in <em>your</em> E3D under a rollback mark. Open the file, copy everything, right-click in the Commands window → <strong>Paste as Macro</strong>. The probe undoes itself at the end.</p>' +
@@ -848,7 +848,7 @@ function renderMistakes(){
 function recentHTML(){
   if(!D.recent || !D.recent.length) return '';
   const pillFor = k => ST[k] ? '<span class="pill st-' + k + '">' + esc(ST[k].name) + '</span>' : '<span class="pill k">' + esc(k) + '</span>';
-  return '<section class="blk"><div class="blk-h"><div><div class="num">CHANGELOG</div><h2>Recently verified</h2><p>The latest status changes and new rows — from the public <a href="' + esc(D.repo) + '/blob/main/CHANGELOG.md">CHANGELOG</a>. A status moves only after a test in E3D 2.1.</p></div></div>' +
+  return '<section class="blk"><div class="blk-h"><div><div class="num">CHANGELOG</div><h2>Recently verified</h2><p>The latest status changes and new rows — from the public <a href="' + esc(D.repo) + '/blob/main/CHANGELOG.md">CHANGELOG</a>. A status moves only after a test in a real E3D.</p></div></div>' +
     '<div class="rows">' + D.recent.map(x => '<div class="row rrow"><span class="cmd">' + esc(x.cmd) + '</span>' +
       (x.fk ? '<span class="what">' + esc(ST[x.fk] ? ST[x.fk].name : x.from) + ' →</span>' : '<span class="what">new row</span>') +
       pillFor(x.tk) + '<span class="when">' + esc(x.date) + '</span></div>').join('') + '</div></section>';
