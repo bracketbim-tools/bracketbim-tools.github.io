@@ -1800,7 +1800,9 @@ dialog.ask.mastlib{max-width:800px;width:calc(100vw - 32px);max-height:calc(100d
   letter-spacing:-.043em}
 .console-home h2 span,.console-home h2 strong{display:block}
 .console-home h2 strong{font:inherit;margin-top:3px}
-.console-home p{margin:14px 0 24px;color:var(--text-2);font-size:clamp(14px,1.8vw,20px)}
+.console-home p{margin:14px 0 0;color:var(--text-2);font-size:clamp(14px,1.8vw,20px)}
+.console-home .console-home-intro{max-width:54ch;margin:12px auto 24px;font-size:clamp(13px,1.35vw,17px);line-height:1.55}
+.console-home-intro b{color:var(--text);font-weight:650}
 .console-home-action{display:inline-flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid var(--accent);
   border-radius:8px;color:var(--accent);background:var(--accent-soft);font:600 13px/1.5 var(--ui);cursor:pointer}
 .console-home-action i{font-style:normal}
@@ -1816,7 +1818,9 @@ body.console-on-home .console-footer{margin-top:0}
   .console-footer{padding-block:9px}
 }
 @media(max-height:620px){
-  .console-home-copy{padding-block:16px}
+  .console-home-copy{padding:10px 12px}
+  .console-home p{margin-top:7px}
+  .console-home .console-home-intro{margin:6px auto 10px;line-height:1.35}
 }
 
 /* ===== css/ref.css ===== */
