@@ -631,6 +631,18 @@ input.bnum-drag:focus{cursor:text}
   body.has-rail #codewrap:not(.fold) #code{max-height:40vh;overflow:auto}
   .rail .box3d.tall .box3d-stage{max-width:55vh;margin-inline:auto}
 }
+/* На ноутбуке держим модель рядом с параметрами изделия. Справочник и
+   конструктор трассы сохраняют собственную раскладку. */
+@media(min-width:1050px) and (max-width:1400.02px){
+  body.equipment.has-rail .cols{grid-template-columns:minmax(0,1fr) minmax(340px,38%);gap:16px}
+  body.equipment.has-rail .rail{
+    grid-column:2;grid-row:1;flex-flow:column nowrap;
+    position:sticky;top:calc(var(--top-h,72px) + 10px);
+    max-height:calc(100vh - var(--top-h,72px) - 22px);overflow:auto;
+  }
+  body.equipment.has-rail .rail .card{flex:none}
+  body.equipment.has-rail .main-col{min-width:0}
+}
 @media(max-width:900px){
   .cols,body.has-rail .cols{grid-template-columns:minmax(0,1fr)}   /* 0 — иначе длинные строки кода распирают колонку (375px: +314px прокрутки, 01.11) */
   body.has-rail .rail{flex-flow:column nowrap}
@@ -1840,6 +1852,13 @@ body.console-on-home .console-footer{margin-top:0}
   .console-home-copy{padding:10px 12px}
   .console-home p{margin-top:7px}
   .console-home .console-home-intro{margin:6px auto 10px;line-height:1.35}
+}
+
+#draft-status:not([hidden]){
+  position:fixed; z-index:200; left:12px; bottom:12px; max-width:min(480px,calc(100vw - 24px));
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px;
+  background:var(--surface); color:var(--text); border:2px solid #bd6a32; border-radius:8px;
+  box-shadow:0 6px 24px #0002; font-size:14px;
 }
 
 /* ===== css/ref.css ===== */
